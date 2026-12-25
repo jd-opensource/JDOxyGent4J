@@ -93,11 +93,11 @@ public final class ChainedEventProcessor {
             if (endFuture != null) {
                 return endFuture.thenRunAsync(event.getRunnable());
             } else {
-                log.warn("updateEvent haven't pre createEvent, this bizId:{}", bizId);
+                log.warn("updateEvent has no previous createEvent, this bizId:{}", bizId);
                 return CompletableFuture.runAsync(event.getRunnable());
             }
         }
-        log.error("processEvent handler must haven createEvent or updateEvent, current bizId:{}", bizId);
+        log.error("processEvent handler must have createEvent or updateEvent, current bizId:{}", bizId);
         return null;
     }
 
